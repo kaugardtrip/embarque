@@ -10,9 +10,10 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4efe6;color:#14212e;min-height:100vh}
-header{background:#0f2a43;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+header{background:#0f2a43;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 header h1{font-size:17px}
 header small{color:#f2b134;font-weight:700}
+.hbtn{background:none;border:1.5px solid #f2b134;color:#f2b134;font-weight:700;font-size:13px;border-radius:6px;padding:6px 10px}
 nav{display:flex;background:#fff;border-bottom:2px solid #e3dccd}
 nav button{flex:1;padding:13px;border:0;background:none;font-size:15px;font-weight:600;color:#6b7785;border-bottom:3px solid transparent}
 nav button.on{color:#0f2a43;border-bottom-color:#f2b134}
@@ -20,16 +21,13 @@ main{padding:16px;max-width:560px;margin:0 auto}
 .card{background:#fff;border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(15,42,67,.12)}
 label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px;color:#44525f}
 input,select{width:100%;padding:12px;border:1.5px solid #cfc7b6;border-radius:8px;font-size:16px;background:#fff}
+.senhaBox{position:relative}
+.senhaBox input{padding-right:86px}
+.senhaBox button{position:absolute;right:6px;top:6px;bottom:6px;border:0;background:#eee7d8;color:#0f2a43;font-weight:700;font-size:13px;border-radius:6px;padding:0 12px}
 .btn{display:block;width:100%;padding:14px;border:0;border-radius:8px;background:#0f2a43;color:#fff;font-size:16px;font-weight:700;margin-top:12px;text-align:center;text-decoration:none}
 .btn.sec{background:#fff;color:#0f2a43;border:2px solid #0f2a43}
 .btn.zap{background:#1f8a4c}
 #leitor{width:100%;border-radius:10px;overflow:hidden;background:#000;min-height:260px}
-.res{display:none;border-radius:10px;padding:18px;margin-top:14px;text-align:center;color:#fff}
-.res.ok{background:#1f8a4c}.res.rep{background:#d98b0b}.res.bad{background:#c0392b}
-.res .t{font-size:13px;letter-spacing:1px;font-weight:700;opacity:.9}
-.res .n{font-size:22px;font-weight:800;margin:6px 0}
-.res .d{font-size:14px;opacity:.95}
-.res .av{margin-top:8px;background:rgba(0,0,0,.25);border-radius:6px;padding:6px;font-size:13px;font-weight:700}
 .cont{display:flex;gap:10px;margin-bottom:10px}
 .cont button{flex:1;background:#fff;border:0;border-radius:10px;padding:12px;text-align:center;box-shadow:0 1px 3px rgba(15,42,67,.12);font-family:inherit}
 .cont button b{display:block;font-size:26px;color:#0f2a43}
@@ -49,15 +47,16 @@ input,select{width:100%;padding:12px;border:1.5px solid #cfc7b6;border-radius:8p
 .qr{text-align:center}
 .qr img{width:230px;height:230px}
 .qr .nm{font-size:18px;font-weight:800;margin-top:8px}
+.qr .cod{display:inline-block;margin-top:10px;padding:8px 14px;background:#f4efe6;border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;font-weight:800;letter-spacing:4px;color:#0f2a43}
+.qr .codRot{font-size:11px;color:#6b7785;font-weight:600;margin-top:10px;text-transform:uppercase;letter-spacing:.5px}
 .oculto{display:none}
-.sair{background:none;border:0;color:#f2b134;font-weight:700;font-size:13px}
 .ficha h2{font-size:20px;margin-bottom:4px}
 .ficha .linha{padding:10px 0;border-bottom:1px solid #eee7d8}
 .ficha .linha:last-of-type{border:0}
 .ficha .rot{font-size:12px;color:#6b7785;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
 .ficha .val{font-size:17px;font-weight:600;margin-top:2px}
 .voltar{background:none;border:0;color:#0f2a43;font-weight:700;font-size:15px;margin-bottom:10px}
-.quem{background:#0f2a43;color:#fff;text-align:center;font-size:13px;padding:7px;font-weight:600}
+.quem{background:#0f2a43;color:#fff;text-align:center;font-size:13px;padding:7px;font-weight:600;border-top:1px solid #1d4467}
 .dois{display:flex;gap:10px}
 .dois>div{flex:1}
 .trecho{display:flex;gap:8px;margin-bottom:10px}
@@ -67,10 +66,25 @@ input,select{width:100%;padding:12px;border:1.5px solid #cfc7b6;border-radius:8p
 .chips{display:flex;gap:8px;margin:10px 0}
 .chips button{flex:1;padding:9px 6px;border:2px solid #cfc7b6;border-radius:20px;background:#fff;color:#44525f;font-size:13px;font-weight:700}
 .chips button.on{border-color:#0f2a43;background:#0f2a43;color:#fff}
+#popup{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px}
+#popup.ok{background:#1f8a4c}#popup.rep{background:#d98b0b}#popup.bad{background:#c0392b}
+#popup .ic{font-size:96px;line-height:1}
+#popup .t{font-size:28px;font-weight:800;letter-spacing:1px;margin-top:14px}
+#popup .n{font-size:30px;font-weight:800;margin-top:18px;word-break:break-word}
+#popup .d{font-size:18px;margin-top:12px;opacity:.95}
+#popup .av{margin-top:18px;background:rgba(0,0,0,.28);border-radius:10px;padding:12px 16px;font-size:17px;font-weight:700}
+#popup .tq{margin-top:34px;font-size:14px;opacity:.85}
 </style>
 </head>
 <body>
-<header><h1>KauGard Trip</h1><div><small id="perfil">Embarque</small> <button class="sair" id="btnSair" onclick="sair()" style="display:none">Sair</button></div></header>
+<header>
+  <h1>KauGard Trip</h1>
+  <div style="display:flex;align-items:center;gap:8px">
+    <small id="perfil">Embarque</small>
+    <button class="hbtn oculto" id="btnInicio" onclick="irInicio()">Inicio</button>
+    <button class="hbtn oculto" id="btnSair" onclick="sair()">Sair</button>
+  </div>
+</header>
 <div class="quem oculto" id="quem"></div>
 
 <main id="telaLogin">
@@ -80,7 +94,10 @@ input,select{width:100%;padding:12px;border:1.5px solid #cfc7b6;border-radius:8p
       <div><label>Onibus</label><input id="onibus" placeholder="Ex.: 3" autocomplete="off"></div>
     </div>
     <label>Senha</label>
-    <input id="senha" type="password" autocomplete="off">
+    <div class="senhaBox">
+      <input id="senha" type="password" autocomplete="off">
+      <button type="button" id="btnOlho" onclick="mostraSenha()">Mostrar</button>
+    </div>
     <button class="btn" onclick="entrar()">Entrar</button>
   </div>
 </main>
@@ -109,7 +126,6 @@ input,select{width:100%;padding:12px;border:1.5px solid #cfc7b6;border-radius:8p
         <div class="sub" id="subCont"></div>
         <div id="leitor"></div>
         <button class="btn" id="btnCam" onclick="ligar()">Ligar camera</button>
-        <div class="res" id="res"><div class="t" id="rt"></div><div class="n" id="rn"></div><div class="d" id="rd"></div><div class="av oculto" id="rav"></div></div>
         <div class="card" style="margin-top:14px">
           <label>Sem camera? Digite o codigo</label>
           <input id="manual" placeholder="Codigo de 8 letras" style="text-transform:uppercase">
@@ -154,10 +170,19 @@ input,select{width:100%;padding:12px;border:1.5px solid #cfc7b6;border-radius:8p
   </main>
 </div>
 
+<div id="popup" onclick="fechaPopup()">
+  <div class="ic" id="pIc"></div>
+  <div class="t" id="pT"></div>
+  <div class="n" id="pN"></div>
+  <div class="d" id="pD"></div>
+  <div class="av oculto" id="pAv"></div>
+  <div class="tq">Toque na tela para continuar</div>
+</div>
+
 <script>
-var URL_SCRIPT='https://script.google.com/macros/s/AKfycbyddpX_5A1JA1eGYIGfvul2aJ_7EIgHxlGGf--KHCJTOzrZYzzLQaBZU4TbzQgMt4Jx/exec';
-var DADOS=[], leitor=null, ocupado=false, PERFIL='', TRECHO='ida', PONTOS=[];
-var CONT={modo:'',escopo:''};
+var URL_SCRIPT='https://script.google.com/macros/s/AKfycbxjk01mPIpJ5Eb4XDmvcnE8-Au0JCXbBpGc63W7svVqamhI8u6PpmGAhufOa1Rquwo/exec';
+var DADOS=[], leitor=null, ocupado=false, PERFIL='', TRECHO='ida', PONTOS=[], EXC={};
+var CONT={modo:'',escopo:''}, popTimer=null;
 var $=function(i){return document.getElementById(i)};
 
 function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -169,18 +194,26 @@ function feito(p){return TRECHO==='volta'?p.volta.ok:p.ida.ok}
 function pontoReal(p){return p.ida.localReal||p.local}
 
 function api(params){
-  var q=new URLSearchParams(Object.assign({senha:sessionStorage.getItem('senha')||''},params)).toString();
+  var q=new URLSearchParams(Object.assign({senha:localStorage.getItem('senha')||''},params)).toString();
   return fetch(URL_SCRIPT+'?'+q).then(function(r){return r.json()});
+}
+
+function mostraSenha(){
+  var i=$('senha'), v=i.type==='password';
+  i.type=v?'text':'password';
+  $('btnOlho').textContent=v?'Ocultar':'Mostrar';
 }
 
 function entrar(){
   var nome=$('guia').value.trim(), bus=$('onibus').value.trim();
   if(!nome||!bus){alert('Preencha o seu nome e o numero do onibus.');return}
-  sessionStorage.setItem('senha',$('senha').value);
+  localStorage.setItem('senha',$('senha').value);
   localStorage.setItem('guia',nome);
   localStorage.setItem('onibus',bus);
   api({acao:'entrar'}).then(function(r){
-    if(!r.ok){alert(r.erro||'Erro');return}
+    if(!r.ok){localStorage.removeItem('senha');alert(r.erro||'Erro');return}
+    EXC=r.excursao||{};
+    localStorage.setItem('perfil',r.perfil);
     abrir(r.perfil);
   }).catch(function(){alert('Sem conexao com o script. Confira a internet.')});
 }
@@ -190,14 +223,23 @@ function abrir(perfil){
   $('telaLogin').classList.add('oculto');
   $('telaApp').classList.remove('oculto');
   $('perfil').textContent=perfil==='dono'?'Dono':'Guia';
-  $('btnSair').style.display='inline';
-  $('quem').textContent=localStorage.getItem('guia')+' - Onibus '+meuBus();
+  $('btnSair').classList.remove('oculto');
+  $('btnInicio').classList.remove('oculto');
+  $('quem').textContent=(EXC.pacote?EXC.pacote+' | ':'')+localStorage.getItem('guia')+' - Onibus '+meuBus();
   $('quem').classList.remove('oculto');
   if(perfil==='dono'){$('b3').classList.remove('oculto')}
-  carregar();
+  aba(1);
 }
 
-function sair(){sessionStorage.clear();location.reload()}
+function irInicio(){
+  fechaPopup();
+  if(leitor){parar()}
+  fechaContFicha();fechaContLista();fechaFicha();
+  aba(1);
+  window.scrollTo(0,0);
+}
+
+function sair(){localStorage.removeItem('senha');localStorage.removeItem('perfil');sessionStorage.clear();location.reload()}
 
 function setTrecho(t){
   TRECHO=t;
@@ -205,7 +247,6 @@ function setTrecho(t){
   $('tVolta').classList.toggle('on',t==='volta');
   $('boxPonto').classList.toggle('oculto',t==='volta');
   $('lEmb').textContent=t==='ida'?'embarcados na ida':'embarcados na volta';
-  $('res').style.display='none';
   contar();lista();
 }
 
@@ -214,7 +255,7 @@ function setPonto(){sessionStorage.setItem('ponto',$('selPonto').value);contar()
 function carregar(){
   api({acao:'lista'}).then(function(r){
     if(!r.ok){alert(r.erro||'Erro');return}
-    DADOS=r.lista;
+    DADOS=r.lista;EXC=r.excursao||EXC;
     var locais=[],buses=[];
     DADOS.forEach(function(p){
       if(p.local&&locais.indexOf(p.local)<0)locais.push(p.local);
@@ -229,7 +270,9 @@ function carregar(){
     $('filtro').innerHTML='<option value="">Todos os pontos</option>'+locais.map(function(l){return '<option>'+esc(l)+'</option>'}).join('');
     $('filtroBus').innerHTML='<option value="">Todos os onibus</option>'+buses.map(function(b){return '<option value="'+esc(b)+'">Onibus '+esc(b)+'</option>'}).join('');
     $('filtro').value=a1;$('filtroBus').value=a2;
+    var sq=$('selQr').value;
     $('selQr').innerHTML=DADOS.map(function(p,i){return '<option value="'+i+'">'+esc(p.nome)+'</option>'}).join('');
+    if(sq)$('selQr').value=sq;
     contar();lista();mostraQr();
     if(!$('vContLista').classList.contains('oculto'))renderContLista();
   }).catch(function(){alert('Falha ao carregar a lista.')});
@@ -279,15 +322,9 @@ function renderContLista(){
   var base=DADOS.map(function(p,i){return {p:p,i:i}}).filter(function(x){
     var p=x.p;
     if(CONT.escopo==='ponto'&&p.local!==meuPonto())return false;
-    if(CONT.escopo==='onibus'&&p.volta.onibus!==meuBus())return false;
+    if(CONT.escopo==='onibus'&&TRECHO==='volta'&&p.volta.onibus!==meuBus()&&p.volta.ok)return false;
     return true;
   });
-  if(CONT.escopo==='onibus'){
-    base=DADOS.map(function(p,i){return {p:p,i:i}});
-    CONT.escopo='geral';
-    escopoTxt=' - Onibus '+meuBus();
-    CONT.onibusFiltro=meuBus();
-  }
   var nE=base.filter(function(x){return feito(x.p)}).length;
   var nF=base.length-nE;
   $('titContLista').textContent='Lista da '+trechoNome+escopoTxt;
@@ -298,7 +335,6 @@ function renderContLista(){
     var p=x.p;
     if(CONT.modo==='falta'&&feito(p))return false;
     if(CONT.modo==='emb'&&!feito(p))return false;
-    if(CONT.onibusFiltro&&TRECHO==='volta'&&p.volta.onibus!==CONT.onibusFiltro)return false;
     if(!b)return true;
     if(semAcento(p.nome).indexOf(b)>=0)return true;
     if(bn.length>=3){
@@ -307,7 +343,6 @@ function renderContLista(){
     }
     return false;
   });
-  CONT.onibusFiltro='';
   $('listaCont').innerHTML=l.map(function(x){
     var p=x.p, t=TRECHO==='volta'?p.volta:p.ida;
     var sub=TRECHO==='volta'?(t.ok?'Onibus '+t.onibus:(p.local||'')):(pontoReal(p)||'');
@@ -316,6 +351,8 @@ function renderContLista(){
     return '<div class="pass" onclick="abreContFicha('+x.i+')"><div><div class="nm">'+esc(p.nome)+'</div><div class="lc">'+esc(sub)+'</div></div><span class="tag '+tag+'</span></div>';
   }).join('')||'<div class="lc">Ninguem encontrado.</div>';
 }
+
+function linha(rot,val){return '<div class="linha"><div class="rot">'+esc(rot)+'</div><div class="val">'+val+'</div></div>'}
 
 function fichaHtml(p){
   var h='<h2>'+esc(p.nome)+'</h2>';
@@ -348,7 +385,7 @@ function abreContFicha(i){
 
 function fechaContFicha(){
   $('vContFicha').classList.add('oculto');
-  $('vContLista').classList.remove('oculto');
+  if(!$('vContLista').classList.contains('oculto'))return;
 }
 
 function lista(){
@@ -376,8 +413,6 @@ function lista(){
   }).join('')||'<div class="lc">Ninguem encontrado.</div>';
 }
 
-function linha(rot,val){return '<div class="linha"><div class="rot">'+esc(rot)+'</div><div class="val">'+val+'</div></div>'}
-
 function abreFicha(i){
   var p=DADOS[i];if(!p)return;
   $('fichaBox').innerHTML=fichaHtml(p);
@@ -394,9 +429,9 @@ function fechaFicha(){
 function aba(n){
   [1,2,3].forEach(function(i){$('t'+i).classList.toggle('oculto',i!==n);$('b'+i).classList.toggle('on',i===n)});
   if(n!==1&&leitor){parar()}
-  if(n===1){fechaContFicha();fechaContLista()}
+  if(n===1){$('vContFicha').classList.add('oculto');$('vContLista').classList.add('oculto');$('vScan').classList.remove('oculto')}
   if(n===2){fechaFicha()}
-  if(n!==3){carregar()}
+  if(n!==3||!DADOS.length){carregar()}
 }
 
 function ligar(){
@@ -408,38 +443,64 @@ function ligar(){
 
 function parar(){if(leitor){leitor.stop().then(function(){leitor.clear();leitor=null;$('btnCam').style.display='block'})}}
 
+function mostraPopup(tipo,icone,titulo,nome,detalhe,aviso){
+  var p=$('popup');
+  p.className=tipo;p.style.display='flex';
+  $('pIc').textContent=icone;$('pT').textContent=titulo;$('pN').textContent=nome||'';$('pD').textContent=detalhe||'';
+  var av=$('pAv');
+  if(aviso){av.textContent=aviso;av.classList.remove('oculto')}else{av.classList.add('oculto')}
+  if(popTimer)clearTimeout(popTimer);
+  popTimer=setTimeout(fechaPopup,tipo==='ok'?3500:6000);
+}
+
+function fechaPopup(){
+  $('popup').style.display='none';
+  if(popTimer){clearTimeout(popTimer);popTimer=null}
+  ocupado=false;
+}
+
 function baixa(cod){
   cod=String(cod||'').trim().toUpperCase();
   if(!cod||ocupado)return;
   ocupado=true;
   var trecho=TRECHO;
   api({acao:'baixa',codigo:cod,trecho:trecho,guia:localStorage.getItem('guia')||'',onibus:meuBus(),local:meuPonto()}).then(function(r){
-    var box=$('res'), av=$('rav');box.style.display='block';av.classList.add('oculto');
     var nomeTrecho=trecho==='volta'?'VOLTA':'IDA';
     if(r.status==='embarcou'){
-      box.className='res ok';$('rt').textContent='EMBARQUE DA '+nomeTrecho+' CONFIRMADO';$('rn').textContent=r.nome;
-      $('rd').textContent=(trecho==='ida'?r.localReal+' - ':'')+'Onibus '+meuBus()+' - '+r.hora;
-      if(r.foraDoPonto){av.textContent='Comprou '+r.comprado+' e embarcou em '+r.localReal;av.classList.remove('oculto')}
+      var det=(trecho==='ida'?r.localReal+' | ':'')+'Onibus '+meuBus()+' | '+r.hora;
+      var aviso=r.foraDoPonto?('Comprou '+r.comprado+' e embarcou em '+r.localReal):'';
+      mostraPopup('ok','\u2713','EMBARCADO - '+nomeTrecho,r.nome,det,aviso);
       var p=DADOS.filter(function(x){return x.codigo===cod})[0];
       if(p){var t=trecho==='volta'?p.volta:p.ida;t.ok=true;t.onibus=meuBus();t.guia=localStorage.getItem('guia')||'';t.hora=r.hora;if(trecho==='ida')p.ida.localReal=r.localReal;contar()}
+      $('manual').value='';
     } else if(r.status==='repetido'){
-      box.className='res rep';$('rt').textContent='JA EMBARCOU NA '+nomeTrecho;$('rn').textContent=r.nome;
-      $('rd').textContent='Baixa em '+r.hora+(r.guia?' - '+r.guia:'')+(r.onibus?' - Onibus '+r.onibus:'');
+      mostraPopup('rep','!','JA EMBARCOU NA '+nomeTrecho,r.nome,'Baixa em '+r.hora+(r.guia?' | '+r.guia:'')+(r.onibus?' | Onibus '+r.onibus:''),'');
     } else {
-      box.className='res bad';$('rt').textContent='CODIGO INVALIDO';$('rn').textContent='Nao encontrado';$('rd').textContent='Confira o QR Code com o cliente';
+      mostraPopup('bad','\u2715','CODIGO INVALIDO','Nao encontrado','Confira o QR Code com o cliente','');
     }
-    if(navigator.vibrate)navigator.vibrate(r.status==='embarcou'?100:[200,100,200]);
-    setTimeout(function(){ocupado=false},2500);
+    if(navigator.vibrate)navigator.vibrate(r.status==='embarcou'?150:[200,100,200]);
   }).catch(function(){ocupado=false;alert('Falha de conexao. Tente de novo.')});
 }
 
 function mostraQr(){
   var p=DADOS[$('selQr').value];if(!p){return}
+  if(!p.codigo){$('qrBox').innerHTML='<div class="lc">Este passageiro ainda nao tem codigo. Use o menu Embarque na planilha.</div>';return}
   var q=qrcode(0,'M');q.addData(p.codigo);q.make();
-  $('qrBox').innerHTML='<img src="'+q.createDataURL(8,4)+'"><div class="nm">'+esc(p.nome)+'</div><div style="color:#6b7785;font-size:13px">'+esc(p.local||'')+'</div>';
+  $('qrBox').innerHTML='<img src="'+q.createDataURL(8,4)+'"><div class="nm">'+esc(p.nome)+'</div><div style="color:#6b7785;font-size:13px">'+esc(p.local||'')+(p.assento?' | Poltrona '+esc(p.assento):'')+'</div><div class="codRot">Codigo para digitar se o QR falhar</div><div class="cod">'+esc(p.codigo)+'</div>';
 }
 
-window.onload=function(){$('guia').value=localStorage.getItem('guia')||'';$('onibus').value=localStorage.getItem('onibus')||''};
+window.onload=function(){
+  $('guia').value=localStorage.getItem('guia')||'';
+  $('onibus').value=localStorage.getItem('onibus')||'';
+  var s=localStorage.getItem('senha');
+  if(s){
+    $('senha').value=s;
+    api({acao:'entrar'}).then(function(r){
+      if(r.ok){EXC=r.excursao||{};abrir(r.perfil)}
+      else{localStorage.removeItem('senha');$('senha').value=''}
+    }).catch(function(){});
+  }
+};
 </script>
 </body>
 </html>
